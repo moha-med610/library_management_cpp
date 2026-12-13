@@ -28,6 +28,8 @@ curl http://localhost:8080/health
 curl http://localhost:8080/api/books
 ```
 
+Open the frontend at [http://localhost:8080](http://localhost:8080); do not open `frontend/index.html` directly, because browsers block API requests from `file://` pages. It is served by the C++ backend and uses the same REST API; no separate web server or frontend credentials are needed. The dashboard shows catalog and borrowing statistics, supports searching books, recording a borrowing, and marking a borrowing as returned.
+
 Expected health response:
 
 ```json

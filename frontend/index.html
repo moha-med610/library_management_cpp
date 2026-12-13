@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Library — Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Library home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Library</span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span aria-hidden="true">◫</span> Overview</a>
+        <a class="nav-link" href="#catalog"><span aria-hidden="true">▤</span> Book catalog</a>
+        <a class="nav-link" href="#loans"><span aria-hidden="true">↗</span> Borrowings</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <div><strong>Library API</strong><small>Connected to your backend</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> Overview</div>
+        <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh dashboard" title="Refresh">↻</button>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">LIBRARY MANAGEMENT</p>
+          <h1>Good day<span class="heading-period">.</span></h1>
+          <p class="subtitle">A clear view of your collection and lending activity.</p>
+        </div>
+        <div class="today-chip"><span aria-hidden="true">◷</span><span id="today-label"></span></div>
+      </section>
+
+      <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+      <section class="stats-grid" aria-label="Library statistics">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon lavender">▤</span><span class="stat-caption">IN THE CATALOG</span></div>
+          <strong id="stat-titles">—</strong><span class="stat-label">Book titles</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon mint">▣</span><span class="stat-caption">READY TO BORROW</span></div>
+          <strong id="stat-available">—</strong><span class="stat-label">Available copies</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon peach">↗</span><span class="stat-caption">CURRENTLY OUT</span></div>
+          <strong id="stat-borrowed">—</strong><span class="stat-label">Active borrowings</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon blue">♙</span><span class="stat-caption">COMMUNITY</span></div>
+          <strong id="stat-members">—</strong><span class="stat-label">Registered members</span>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel catalog-panel" id="catalog">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR COLLECTION</p><h2>Book catalog</h2></div>
+            <span class="count-pill" id="book-count">0 books</span>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="book-search" type="search" placeholder="Search by title, author, or category" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>BOOK</th><th>CATEGORY</th><th>AVAILABLE</th></tr></thead>
+              <tbody id="books-table"></tbody>
+            </table>
+            <p class="empty-state" id="books-empty" hidden>No books match your search.</p>
+          </div>
+        </article>
+
+        <article class="panel borrow-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">QUICK ACTION</p><h2>Check out a book</h2></div>
+            <span class="action-icon" aria-hidden="true">↗</span>
+          </div>
+          <p class="panel-description">Choose an available title and member to record a new borrowing.</p>
+          <form id="borrow-form">
+            <label for="borrow-book">Book</label>
+            <select id="borrow-book" name="book_id" required>
+              <option value="">Select a book</option>
+            </select>
+            <label for="borrow-member">Member</label>
+            <select id="borrow-member" name="member_id" required>
+              <option value="">Select a member</option>
+            </select>
+            <button class="primary-button" type="submit">Record borrowing <span aria-hidden="true">→</span></button>
+          </form>
+        </article>
+      </section>
+
+      <section class="panel loans-panel" id="loans">
+        <div class="panel-heading">
+          <div><p class="eyebrow">LATEST ACTIVITY</p><h2>Borrowings</h2></div>
+          <span class="count-pill" id="loan-count">0 records</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>BOOK</th><th>MEMBER</th><th>DATE BORROWED</th><th>STATUS</th><th></th></tr></thead>
+            <tbody id="loans-table"></tbody>
+          </table>
+          <p class="empty-state" id="loans-empty" hidden>No borrowing activity yet.</p>
+        </div>
+      </section>
+
+      <footer class="footer"><span>Folio Library Management</span><span>Made for thoughtful reading <span aria-hidden="true">✳</span></span></footer>
+    </main>
+  </div>
+</body>
+</html>

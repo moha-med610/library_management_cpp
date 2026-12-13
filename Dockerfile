@@ -16,6 +16,7 @@ WORKDIR /app
 COPY CMakeLists.txt /app/
 COPY include /app/include
 COPY src /app/src
+COPY frontend /app/frontend
 
 RUN cmake -S /app -B /app/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
     && cmake --build /app/build --parallel

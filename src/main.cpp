@@ -5,8 +5,27 @@
 #include <pqxx/pqxx>
 
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
+#include <sstream>
 #include <string>
+
+namespace {
+
+crow::response frontend_file(const std::string& filename, const std::string& content_type) {
+    std::ifstream file(std::string(LIBRARY_FRONTEND_DIR) + "/" + filename, std::ios::binary);
+    if (!file) {
+        return crow::response(404);
+    }
+
+    std::ostringstream contents;
+    contents << file.rdbuf();
+    crow::response response(200, contents.str());
+    response.set_header("Content-Type", content_type);
+    return response;
+}
+
+} // namespace
 
 int main() {
     const char* database_url = std::getenv("DATABASE_URL");
@@ -33,6 +52,21 @@ int main() {
         body["status"] = "ok";
         body["phase"] = "rest_api";
         return crow::response(200, body.dump());
+    });
+
+    CROW_ROUTE(app, "/")
+    ([] {
+        return frontend_file("index.html", "text/html; charset=utf-8");
+    });
+
+    CROW_ROUTE(app, "/styles.css")
+    ([] {
+        return frontend_file("styles.css", "text/css; charset=utf-8");
+    });
+
+    CROW_ROUTE(app, "/app.js")
+    ([] {
+        return frontend_file("app.js", "application/javascript; charset=utf-8");
     });
 
     library::register_api_routes(app, repository);

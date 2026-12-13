@@ -31,3 +31,7 @@ add_executable(
 
 target_include_directories(library_api PRIVATE include)
 target_link_libraries(library_api PRIVATE Crow::Crow pqxx)
+target_compile_definitions(
+    library_api
+    PRIVATE LIBRARY_FRONTEND_DIR="${CMAKE_CURRENT_SOURCE_DIR}/frontend"
+)
